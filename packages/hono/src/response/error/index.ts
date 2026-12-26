@@ -1,5 +1,6 @@
 /**
  * Response error module
+ *
  * @module response/error
  */
 
@@ -126,6 +127,11 @@ const getResponseErrorMessage = (
         }
         case ResponseErrorCode.Parse: {
             return ResponseErrorMessage.Parse;
+        }
+        default: {
+            throw new Error(
+                `The response error code is not known: ${String(code)}`,
+            );
         }
     }
 };

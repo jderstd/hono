@@ -56,7 +56,7 @@ Then, import it into the Zod validator middleware:
 ```ts
 import { validator } from "@jderstd/hono-openapi";
 
-validator("json", json)
+validator("json", json);
 ```
 
 And use it in a Hono route:
@@ -137,17 +137,14 @@ router.post(
 Finally, append the routes to the app and add `openAPIRouteHandler` function:
 
 ```ts
-import { Hono } from "hono";
 import { openAPIRouteHandler } from "@jderstd/hono-openapi";
+import { Hono } from "hono";
 
 const app: Hono = new Hono();
 
 app.route("/", router);
 
-app.get(
-    "/openapi.json",
-    openAPIRouteHandler(router),
-);
+app.get("/openapi.json", openAPIRouteHandler(router));
 ```
 
 A full example:

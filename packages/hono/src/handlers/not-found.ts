@@ -1,5 +1,6 @@
 /**
  * Not found handler module
+ *
  * @module handlers/not-found
  */
 

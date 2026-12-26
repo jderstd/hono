@@ -5,15 +5,23 @@ import type { Format, Omit } from "ts-vista";
 
 import { createJsonResponseStruct } from "@jderstd/core/response/json/struct";
 
-/** Check if the argument is a Hono context. */
-const isContext = (arg: any): arg is Context => arg?.req !== undefined;
+/**
+ * Check if the argument is a Hono context.
+ */
+const isContext = (arg: unknown): arg is Context =>
+    arg !== null &&
+    typeof arg === "object" &&
+    "req" in arg &&
+    arg.req !== void 0;
 
-/** Options of `createJsonResponse` function. */
+/**
+ * Options of `createJsonResponse` function.
+ */
 type CreateJsonResponseOptions<D = unknown> = Format<
     {
         /**
-         * Status code of the response.
-         * By default, it is `200` for success and `400` for failure.
+         * Status code of the response. By default, it is `200` for success and
+         * `400` for failure.
          */
         status?: StatusCode;
     } & Omit<CreateJsonResponseStructOptions<D>, "status">
@@ -43,7 +51,7 @@ type CreateJsonResponseOptions<D = unknown> = Format<
  *     return createJsonResponse({
  *         data: "Hello, World!",
  *     });
- * }
+ * };
  * ```
  *
  * Example for creating a failed JSON response:
@@ -95,7 +103,7 @@ function createJsonResponse<D = unknown>(
  *     return createJsonResponse(c, {
  *         data: "Hello, World!",
  *     });
- * }
+ * };
  * ```
  *
  * Example for creating a failed JSON response:
@@ -140,7 +148,7 @@ function createJsonResponse<D = unknown>(
         return c.json(json);
     }
 
-    return new Response(JSON.stringify(json), {
+    return Response.json(json, {
         status,
         headers,
     });

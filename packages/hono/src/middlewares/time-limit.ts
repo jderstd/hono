@@ -1,5 +1,6 @@
 /**
  * Time limit module
+ *
  * @module middlewares/time-limit
  */
 
@@ -12,10 +13,14 @@ import { getResponseErrorMessage, ResponseErrorCode } from "#/response/error";
 import { JderHttpException } from "#/response/error/http";
 import { createJsonResponse } from "#/response/json";
 
-/** Default maximum time in milliseconds. */
+/**
+ * Default maximum time in milliseconds.
+ */
 const TIME_LIMIT_MAX_DEFAULT = (5 * 1000) as 5000;
 
-/** Options for `timeLimit` middleware. */
+/**
+ * Options for `timeLimit` middleware.
+ */
 type TimeLimitOptions = {
     /**
      * Maximum time in milliseconds.
@@ -67,9 +72,11 @@ type TimeLimitOptions = {
  *
  * const app: Hono = new Hono();
  *
- * app.use(timeLimit({
- *     max: 10 * 1000, // 10s
- * }));
+ * app.use(
+ *     timeLimit({
+ *         max: 10 * 1000, // 10s
+ *     }),
+ * );
  * ```
  */
 const timeLimit = (options?: TimeLimitOptions): MiddlewareHandler => {

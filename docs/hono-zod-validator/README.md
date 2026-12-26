@@ -51,7 +51,7 @@ Then, import it into the Zod validator middleware:
 ```ts
 import { zValidator } from "@jderstd/hono-zod-validator";
 
-zValidator("json", json)
+zValidator("json", json);
 ```
 
 And use it in a Hono route:

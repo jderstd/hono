@@ -1,5 +1,6 @@
 /**
  * Response module
+ *
  * @module response
  */
 

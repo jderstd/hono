@@ -1,5 +1,6 @@
 /**
  * HTTP response error module
+ *
  * @module response/error/http
  */
 

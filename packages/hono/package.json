@@ -3,26 +3,32 @@
     "version": "0.8.2",
     "description": "A response builder for Hono",
     "keywords": [
-        "jder",
         "hono",
+        "javascript",
+        "jder",
+        "js",
         "response",
         "ts",
-        "typescript",
-        "js",
-        "javascript"
+        "typescript"
     ],
     "homepage": "https://github.com/jderstd/hono",
     "bugs": "https://github.com/jderstd/hono/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/jderstd/hono.git",
-        "directory": "packages/hono"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jderstd/hono.git",
+        "directory": "packages/hono"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/response.js",
+    "module": "./dist/response.mjs",
+    "types": "./dist/response.d.ts",
     "exports": {
         "./response": {
             "types": "./dist/response.d.ts",
@@ -66,12 +72,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/response.js",
-    "module": "./dist/response.mjs",
-    "types": "./dist/response.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@jderstd/core": "~0.5.0",
         "ts-vista": "~0.2.3"

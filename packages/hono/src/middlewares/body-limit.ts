@@ -1,5 +1,6 @@
 /**
  * Body limit module
+ *
  * @module middlewares/body-limit
  */
 
@@ -10,10 +11,14 @@ import { bodyLimit as _bodyLimit } from "hono/body-limit";
 import { getResponseErrorMessage, ResponseErrorCode } from "#/response/error";
 import { createJsonResponse } from "#/response/json";
 
-/** Default maximum body size in bytes. */
-const BODY_LIMIT_MAX_DEFAULT = (10 * 1024 * 1024) as 10485760;
+/**
+ * Default maximum body size in bytes.
+ */
+const BODY_LIMIT_MAX_DEFAULT = (10 * 1024 * 1024) as 10_485_760;
 
-/** Options for `bodyLimit` middleware. */
+/**
+ * Options for `bodyLimit` middleware.
+ */
 type BodyLimitOptions = {
     /**
      * Maximum body size in bytes.
@@ -45,8 +50,8 @@ type BodyLimitOptions = {
  * }
  * ```
  *
- * For more information, please refer to
- * [Body Limit](https://hono.dev/docs/middleware/builtin/body-limit).
+ * For more information, please refer to [Body
+ * Limit](https://hono.dev/docs/middleware/builtin/body-limit).
  *
  * ### Examples
  *
@@ -69,9 +74,11 @@ type BodyLimitOptions = {
  *
  * const app: Hono = new Hono();
  *
- * app.use(bodyLimit({
- *     max: 20 * 1024 * 1024, // 20MiB
- * }));
+ * app.use(
+ *     bodyLimit({
+ *         max: 20 * 1024 * 1024, // 20MiB
+ *     }),
+ * );
  * ```
  */
 const bodyLimit = (options?: BodyLimitOptions): MiddlewareHandler => {
@@ -85,10 +92,7 @@ const bodyLimit = (options?: BodyLimitOptions): MiddlewareHandler => {
                 errors: [
                     {
                         code,
-                        path: [
-                            "request",
-                            "body",
-                        ],
+                        path: ["request", "body"],
                         message: getResponseErrorMessage(code),
                     },
                 ],

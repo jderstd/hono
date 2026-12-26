@@ -28,5 +28,17 @@ jobs:
             - name: Build packages
               run: just build
 
-            - name: Run linters
-              run: just lint && just lint-biome
+            - name: Check formatting
+              run: just fmt-check
+
+            - name: Run ls-lint
+              run: just lslint
+
+            - name: Run typos-cli
+              run: just typos
+
+            - name: Run type check
+              run: just typecheck
+
+            - name: Run linter
+              run: just lint-check

@@ -1,7 +1,7 @@
 import type { Context, Env } from "hono";
 
-import { createJsonResponse } from "@jderstd/hono/response";
 import { describeRoute, resolver, validator } from "@jderstd/hono-openapi";
+import { createJsonResponse } from "@jderstd/hono/response";
 import { Hono } from "hono";
 import { z } from "zod";
 
@@ -36,7 +36,7 @@ const jsonResponseErrorSchema = z.object({
 const createJsonSuccessResponse = <T extends z.ZodTypeAny>(data?: T) => {
     return z.object({
         success: z.literal(true),
-        data: data ? data : z.null(),
+        data: data ?? z.null(),
         errors: z.array(z.unknown()),
     });
 };

@@ -53,9 +53,9 @@ It supports multiple runtime environments via the `getConnInfo` helper.
 See [ConnInfo helper](https://hono.dev/docs/helpers/conninfo) for more details.
 
 ```ts
-import { Hono } from "hono";
-import { ipLimit } from "@jderstd/hono/ip-limit";
 import { getConnInfo } from "@hono/node-server/conninfo";
+import { ipLimit } from "@jderstd/hono/ip-limit";
+import { Hono } from "hono";
 
 const app: Hono = new Hono();
 
@@ -63,7 +63,7 @@ app.use(
     ipLimit({
         getConnInfo,
         allowList: ["127.0.0.1"],
-    })
+    }),
 );
 ```
 
@@ -72,15 +72,15 @@ app.use(
 Use the `bodyLimit` middleware to restrict the maximum size of incoming request bodies:
 
 ```ts
-import { Hono } from "hono";
 import { bodyLimit } from "@jderstd/hono/body-limit";
+import { Hono } from "hono";
 
 const app: Hono = new Hono();
 
 app.use(
     bodyLimit({
         max: 10 * 1024 * 1024, // 10MiB
-    })
+    }),
 );
 ```
 
@@ -89,15 +89,15 @@ app.use(
 The `timeLimit` middleware enforces a maximum processing time per request:
 
 ```ts
-import { Hono } from "hono";
 import { timeLimit } from "@jderstd/hono/time-limit";
+import { Hono } from "hono";
 
 const app: Hono = new Hono();
 
 app.use(
     timeLimit({
         max: 10 * 1000, // 10s
-    })
+    }),
 );
 ```
 
@@ -106,8 +106,8 @@ app.use(
 The `notFoundHandler` return JSON response when the content is not found.
 
 ```ts
-import { Hono } from "hono";
 import { notFoundHandler } from "@jderstd/hono/not-found";
+import { Hono } from "hono";
 
 const app: Hono = new Hono();
 
@@ -119,8 +119,8 @@ app.notFound(notFoundHandler());
 The `onErrorHandler` return JSON response when an error occurs.
 
 ```ts
-import { Hono } from "hono";
 import { onErrorHandler } from "@jderstd/hono/on-error";
+import { Hono } from "hono";
 
 const app: Hono = new Hono();
 

@@ -12,7 +12,7 @@ const sValidatorHook = <
     E extends Env,
     P extends string,
     Target extends keyof ValidationTargets = keyof ValidationTargets,
-    // biome-ignore lint/complexity/noBannedTypes: any non-nullable value
+    // oxlint-disable-next-line typescript/no-empty-object-type -- any non-nullable value
     O = {},
 >(
     result: (
@@ -33,7 +33,6 @@ const sValidatorHook = <
     | Response
     | void
     | TypedResponse<O>
-    // biome-ignore lint/suspicious/noConfusingVoidType: return type
     | Promise<Response | void | TypedResponse<O>> => {
     if (result.success) return void 0;
 

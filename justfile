@@ -1,8 +1,9 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsgo"
-biome := "pnpm exec biome"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
+tsrs := "pnpm exec tsrs"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -54,26 +55,36 @@ lslint:
 typos:
     typos
 
-# Lint code with TypeScript Compiler
-tsc:
-    cd ./{{hono}} && {{tsc}} --noEmit
-    cd ./{{sv}} && {{tsc}} --noEmit
-    cd ./{{zv}} && {{tsc}} --noEmit
-    cd ./{{openapi}} && {{tsc}} --noEmit
+# Type check code with tsrs
+typecheck:
+    {{tsrs}} -p ./{{hono}} --noEmit
+    {{tsrs}} -p ./{{sv}} --noEmit
+    {{tsrs}} -p ./{{zv}} --noEmit
+    {{tsrs}} -p ./{{openapi}} --noEmit
+    {{tsrs}} -p ./{{test_hono}} --noEmit
+    {{tsrs}} -p ./{{test_sv}} --noEmit
+    {{tsrs}} -p ./{{test_zv}} --noEmit
+    {{tsrs}} -p ./{{test_openapi}} --noEmit
+    {{tsrs}} -p ./{{exp_hono}} --noEmit
+    {{tsrs}} -p ./{{exp_sv}} --noEmit
+    {{tsrs}} -p ./{{exp_zv}} --noEmit
+    {{tsrs}} -p ./{{exp_openapi}} --noEmit
 
-# Lint code
+# Lint code with Oxlint
 lint:
-    just lslint
-    just typos
-    just tsc
+    {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
-# Lint code with Biome
-lint-biome:
-    {{biome}} lint .
+# Check code with Oxlint
+lint-check:
+    {{oxlint}}
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
+
+# Check formatting
+fmt-check:
+    {{oxfmt}} --check
 
 # Build package
 build:
@@ -92,8 +103,11 @@ test:
 # Check code
 check:
     just build
-    just lint
-    just fmt
+    just fmt-check
+    just lslint
+    just typos
+    just typecheck
+    just lint-check
     just test
 
 # Generate APIs documentation

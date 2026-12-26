@@ -1,5 +1,6 @@
 /**
  * On error handler module
+ *
  * @module handlers/on-error
  */
 
@@ -13,11 +14,12 @@ import { createJsonResponse } from "#/response";
 import { ResponseErrorCode } from "#/response/error";
 import { JderHttpException } from "#/response/error/http";
 
-/** Options for `onErrorHandler` function. */
+/**
+ * Options for `onErrorHandler` function.
+ */
 type OnErrorHandlerOptions = {
     /**
-     * Whether show more information.
-     * By default, it's `false`.
+     * Whether to show more information. By default, it is `false`.
      */
     verbose?: boolean;
 };
@@ -98,7 +100,7 @@ const onErrorHandler = (
                 errors: [
                     {
                         code,
-                        ...(options?.verbose && {
+                        ...(options?.verbose === true && {
                             message: err.message,
                         }),
                     },
@@ -112,7 +114,7 @@ const onErrorHandler = (
             errors: [
                 {
                     code: ResponseErrorCode.Server,
-                    ...(options?.verbose && {
+                    ...(options?.verbose === true && {
                         message: err.message,
                     }),
                 },

@@ -7,12 +7,14 @@ import { createResponseStruct } from "@jderstd/core/response/common/struct";
 
 import { isContext } from "#/response/json";
 
-/** Options of `createResponse` function. */
+/**
+ * Options of `createResponse` function.
+ */
 type CreateResponseOptions<B extends BodyInit = BodyInit> = Format<
     {
         /**
-         * Status code of the response.
-         * By default, it is `200` for success and `400` for failure.
+         * Status code of the response. By default, it is `200` for success and
+         * `400` for failure.
          */
         status?: StatusCode;
     } & Omit<CreateResponseStructOptions<B>, "status">
@@ -41,9 +43,7 @@ type CreateResponseOptions<B extends BodyInit = BodyInit> = Format<
  * const route = (): Response => {
  *     return createResponse({
  *         status: 404,
- *         headers: [
- *             ["Content-Type", "text/plain"],
- *         ],
+ *         headers: [["Content-Type", "text/plain"]],
  *         body: "Not Found",
  *     });
  * };
@@ -80,9 +80,7 @@ function createResponse<B extends BodyInit = BodyInit>(
  * const route = (c: Context): Response => {
  *     return createResponse(c, {
  *         status: 404,
- *         headers: [
- *             ["Content-Type", "text/plain"],
- *         ],
+ *         headers: [["Content-Type", "text/plain"]],
  *         body: "Not Found",
  *     });
  * };
@@ -108,7 +106,10 @@ function createResponse<B extends BodyInit = BodyInit>(
 
         for (const [key, value] of headers) c.header(key, value);
 
-        return body
+        const hasBody: boolean =
+            typeof body === "string" ? body.length > 0 : body !== void 0;
+
+        return hasBody
             ? c.body(body as string | ArrayBuffer | ReadableStream)
             : c.body(null);
     }

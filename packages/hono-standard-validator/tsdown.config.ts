@@ -8,9 +8,5 @@ export default defineConfig(
             hook: "./src/hook.ts",
         },
     },
-    [
-        esmPreset(),
-        cjsPreset(),
-        dtsPreset(),
-    ],
+    [esmPreset(), cjsPreset(), dtsPreset()],
 );

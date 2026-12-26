@@ -40,10 +40,24 @@ just
 
 ### Linting
 
-This command will lint the code.
+This command will lint the code and apply fixes.
 
 ```sh
 just lint
+```
+
+This command will lint the code and will not apply fixes.
+
+```sh
+just lint-check
+```
+
+### Type Checking
+
+This command will type check the code.
+
+```sh
+just typecheck
 ```
 
 ### Formatting
@@ -52,6 +66,12 @@ This command will format the code.
 
 ```sh
 just fmt
+```
+
+This command will check formatting and will not change files.
+
+```sh
+just fmt-check
 ```
 
 ### Building
