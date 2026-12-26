@@ -129,7 +129,9 @@ const getResponseErrorMessage = (
             return ResponseErrorMessage.Parse;
         }
         default: {
-            throw new Error(`Unknown response error code: ${String(code)}`);
+            throw new Error(
+                `The response error code is not known: ${String(code)}`,
+            );
         }
     }
 };

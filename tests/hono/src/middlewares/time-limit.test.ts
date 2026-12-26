@@ -20,11 +20,14 @@ const app = new Hono()
         return createJsonResponse();
     })
     .get("/timeout", async (): Promise<Response> => {
-        await new Promise<void>((resolve) => {
-            setTimeout(() => {
-                resolve();
-            }, 1000);
-        });
+        await new Promise<void>(
+            (resolve: (value: void | PromiseLike<void>) => void): void => {
+                setTimeout((): void => {
+                    resolve();
+                }, 1000);
+            },
+        );
+
         return createJsonResponse();
     });
 

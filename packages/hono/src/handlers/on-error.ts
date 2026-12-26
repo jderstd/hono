@@ -19,7 +19,7 @@ import { JderHttpException } from "#/response/error/http";
  */
 type OnErrorHandlerOptions = {
     /**
-     * Whether show more information. By default, it's `false`.
+     * Whether to show more information. By default, it is `false`.
      */
     verbose?: boolean;
 };

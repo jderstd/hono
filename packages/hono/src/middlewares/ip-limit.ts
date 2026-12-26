@@ -14,14 +14,6 @@ import { ipRestriction } from "hono/ip-restriction";
 import { createJsonResponse } from "#/response";
 import { getResponseErrorMessage, ResponseErrorCode } from "#/response/error";
 
-export type {
-    AddressType,
-    ConnInfo,
-    GetConnInfo,
-    NetAddrInfo,
-} from "hono/conninfo";
-export type { IPRestrictionRule } from "hono/ip-restriction";
-
 type GetIPAddr = GetConnInfo | ((c: Context) => string);
 
 /**
@@ -37,7 +29,7 @@ type IpLimitBaseOptions = {
      */
     denyList?: IPRestrictionRule[];
     /**
-     * Whether show more information. By default, it's `false`.
+     * Whether to show more information. By default, it is `false`.
      */
     verbose?: boolean;
 };
@@ -175,5 +167,12 @@ function ipLimit(
     );
 }
 
+export type {
+    AddressType,
+    ConnInfo,
+    GetConnInfo,
+    NetAddrInfo,
+} from "hono/conninfo";
+export type { IPRestrictionRule } from "hono/ip-restriction";
 export type { GetIPAddr, IpLimitBaseOptions, IpLimitOptions };
 export { ipLimit };

@@ -46,7 +46,7 @@ This command will lint the code and apply fixes.
 just lint
 ```
 
-This command will lint the code without applying fixes.
+This command will lint the code and will not apply fixes.
 
 ```sh
 just lint-check
@@ -68,7 +68,7 @@ This command will format the code.
 just fmt
 ```
 
-This command will check formatting without changing files.
+This command will check formatting and will not change files.
 
 ```sh
 just fmt-check

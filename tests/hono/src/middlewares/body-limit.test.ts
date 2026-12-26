@@ -17,7 +17,7 @@ const app = new Hono()
         }),
     )
     .post("/", async (c): Promise<Response> => {
-        const contentType = c.req.header("Content-Type") ?? "";
+        const contentType: string = c.req.header("Content-Type") ?? "";
 
         if (
             contentType.includes("multipart/form-data") ||
