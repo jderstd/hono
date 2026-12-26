@@ -13,7 +13,7 @@ import { createJsonResponse } from "@jderstd/hono/response";
 
 const route = (): Response => {
     return createJsonResponse();
-}
+};
 ```
 
 And the response will be shown as below:

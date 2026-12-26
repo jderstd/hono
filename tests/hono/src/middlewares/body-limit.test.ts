@@ -17,7 +17,7 @@ const app = new Hono()
         }),
     )
     .post("/", async (c): Promise<Response> => {
-        const contentType = c.req.header("Content-Type") || "";
+        const contentType = c.req.header("Content-Type") ?? "";
 
         if (
             contentType.includes("multipart/form-data") ||
@@ -39,16 +39,12 @@ const app = new Hono()
                 });
             }
 
-            if (file) {
-                return createJsonResponse({
-                    data: {
-                        name: file.name,
-                        size: file.size,
-                    },
-                });
-            }
-
-            return createJsonResponse();
+            return createJsonResponse({
+                data: {
+                    name: file.name,
+                    size: file.size,
+                },
+            });
         }
 
         return createJsonResponse();
@@ -73,14 +69,9 @@ describe("Body limit test", (): void => {
         const data = new FormData();
         data.append(
             "file",
-            new Blob(
-                [
-                    "a".repeat(9 * 1024 * 1024),
-                ],
-                {
-                    type: "text/plain",
-                },
-            ),
+            new Blob(["a".repeat(9 * 1024 * 1024)], {
+                type: "text/plain",
+            }),
             "text.txt",
         );
 
@@ -109,14 +100,9 @@ describe("Body limit test", (): void => {
         const data = new FormData();
         data.append(
             "file",
-            new Blob(
-                [
-                    "a".repeat(10 * 1024 * 1024),
-                ],
-                {
-                    type: "text/plain",
-                },
-            ),
+            new Blob(["a".repeat(10 * 1024 * 1024)], {
+                type: "text/plain",
+            }),
             "text.txt",
         );
 
@@ -139,10 +125,7 @@ describe("Body limit test", (): void => {
             errors: [
                 {
                     code,
-                    path: [
-                        "request",
-                        "body",
-                    ],
+                    path: ["request", "body"],
                     message: getResponseErrorMessage(code),
                 },
             ],

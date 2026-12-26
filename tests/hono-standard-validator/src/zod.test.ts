@@ -1,7 +1,7 @@
 import type { JsonResponse } from "@jderstd/hono/response";
 
-import { createJsonResponse } from "@jderstd/hono/response";
 import { sValidator } from "@jderstd/hono-standard-validator";
+import { createJsonResponse } from "@jderstd/hono/response";
 import { Hono } from "hono";
 import { testClient } from "hono/testing";
 import { describe, expect, it } from "vitest";
@@ -95,11 +95,9 @@ describe("Zod validator header test", (): void => {
 
         expect(result.success).toBe(false);
 
-        expect(result.errors?.[0]?.code).toBe("parse");
+        expect(result.errors[0]?.code).toBe("parse");
 
-        expect(result.errors?.[0]?.path).toStrictEqual([
-            xTest,
-        ]);
+        expect(result.errors[0]?.path).toStrictEqual([xTest]);
     });
 });
 
@@ -150,11 +148,9 @@ describe("Zod validator query test", (): void => {
 
         expect(result.success).toBe(false);
 
-        expect(result.errors?.[0]?.code).toBe("parse");
+        expect(result.errors[0]?.code).toBe("parse");
 
-        expect(result.errors?.[0]?.path).toStrictEqual([
-            "name",
-        ]);
+        expect(result.errors[0]?.path).toStrictEqual(["name"]);
     });
 });
 
@@ -193,11 +189,9 @@ describe("Zod validator json test", (): void => {
 
         expect(result.success).toBe(false);
 
-        expect(result.errors?.[0]?.code).toBe("parse");
+        expect(result.errors[0]?.code).toBe("parse");
 
-        expect(result.errors?.[0]?.path).toStrictEqual([
-            "age",
-        ]);
+        expect(result.errors[0]?.path).toStrictEqual(["age"]);
     });
 
     it("should not work with empty name", async (): Promise<void> => {
@@ -214,11 +208,9 @@ describe("Zod validator json test", (): void => {
 
         expect(result.success).toBe(false);
 
-        expect(result.errors?.[0]?.code).toBe("parse");
+        expect(result.errors[0]?.code).toBe("parse");
 
-        expect(result.errors?.[0]?.path).toStrictEqual([
-            "name",
-        ]);
+        expect(result.errors[0]?.path).toStrictEqual(["name"]);
     });
 
     it("should not work with name in number", async (): Promise<void> => {
@@ -236,10 +228,8 @@ describe("Zod validator json test", (): void => {
 
         expect(result.success).toBe(false);
 
-        expect(result.errors?.[0]?.code).toBe("parse");
+        expect(result.errors[0]?.code).toBe("parse");
 
-        expect(result.errors?.[0]?.path).toStrictEqual([
-            "name",
-        ]);
+        expect(result.errors[0]?.path).toStrictEqual(["name"]);
     });
 });

@@ -49,7 +49,7 @@ Then, import it into the Zod validator middleware:
 ```ts
 import { sValidator } from "@jderstd/hono-standard-validator";
 
-sValidator("json", json)
+sValidator("json", json);
 ```
 
 And use it in a Hono route:

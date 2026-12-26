@@ -2,7 +2,7 @@
 
 ### What's Changed
 
-- export `ResponseErrorMessage` enum 
+- export `ResponseErrorMessage` enum
 
 ## 0.8.1 (2026-01-22)
 
@@ -69,7 +69,7 @@
 ### Migrating from 0.3.X to 0.4.0
 
 ```diff
-import { 
+import {
     createJsonResponse,
 } from "@jderjs/hono";
 
@@ -121,9 +121,9 @@ const route = (): Response => {
 - Add compatibility with `hono/ip-restriction`:
 
 ```ts
-import { Hono } from "hono";
-import { ipLimit } from "@jderjs/hono/ip-limit";
 import { getConnInfo } from "@hono/node-server/conninfo";
+import { ipLimit } from "@jderjs/hono/ip-limit";
+import { Hono } from "hono";
 
 const app: Hono = new Hono();
 
@@ -131,7 +131,7 @@ app.use(
     ipLimit({
         getConnInfo,
         allowList: ["127.0.0.1"],
-    })
+    }),
 );
 
 // Alternatively, the parameters can be passed in this format:
@@ -139,7 +139,7 @@ app.use(
 app.use(
     ipLimit(getConnInfo, {
         allowList: ["127.0.0.1"],
-    })
+    }),
 );
 ```
 

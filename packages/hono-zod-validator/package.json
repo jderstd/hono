@@ -3,27 +3,33 @@
     "version": "0.8.0",
     "description": "A Zod validator for Hono",
     "keywords": [
-        "jder",
         "hono",
-        "zod",
-        "validator",
+        "javascript",
+        "jder",
+        "js",
         "ts",
         "typescript",
-        "js",
-        "javascript"
+        "validator",
+        "zod"
     ],
     "homepage": "https://github.com/jderstd/hono",
     "bugs": "https://github.com/jderstd/hono/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/jderstd/hono.git",
-        "directory": "packages/hono-zod-validator"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jderstd/hono.git",
+        "directory": "packages/hono-zod-validator"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -37,12 +43,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@hono/zod-validator": "~0.7.0"
     },

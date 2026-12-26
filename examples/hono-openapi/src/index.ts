@@ -1,6 +1,6 @@
 import { serveStatic } from "@hono/node-server/serve-static";
-import { onErrorHandler } from "@jderstd/hono/on-error";
 import { openAPIRouteHandler } from "@jderstd/hono-openapi";
+import { onErrorHandler } from "@jderstd/hono/on-error";
 import { Scalar } from "@scalar/hono-api-reference";
 import { Hono } from "hono";
 

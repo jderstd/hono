@@ -32,9 +32,9 @@ catalogs:
 minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
-    - "@apst/biome"
-    - "@apst/tsconfig"
-    - "@apst/tsdown"
+    - "@apst/*"
     - "@jderstd/core"
+    - "@tsrs/*"
     - "ts-vista"
+    - "tsrs"
     - "vitend"

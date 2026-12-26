@@ -13,7 +13,7 @@ import { createJsonResponse } from "@jderstd/hono/response";
 
 const route = (): Response => {
     return createJsonResponse();
-}
+};
 ```
 
 And the response will be shown as below:
@@ -42,16 +42,16 @@ please refer to the [OpenAPI documentation](./docs/hono-openapi/README.md).
 
 ## APIs
 
-For Hono package APIs, 
+For Hono package APIs,
 please refer to the [Hono APIs](./apis/hono/README.md).
 
-For standard validator package APIs, 
+For standard validator package APIs,
 please refer to the [Standard Validator APIs](./apis/hono-standard-validator/README.md).
 
-For Zod validator package APIs, 
+For Zod validator package APIs,
 please refer to the [Zod Validator APIs](./apis/hono-zod-validator/README.md).
 
-For OpenAPI package APIs, 
+For OpenAPI package APIs,
 please refer to the [OpenAPI APIs](./apis/hono-openapi/README.md).
 
 ## Contributing

@@ -3,29 +3,35 @@
     "version": "0.2.0",
     "description": "An OpenAPI helper for Hono",
     "keywords": [
-        "jder",
-        "hono",
-        "openapi",
         "helper",
-        "util",
-        "utils",
+        "hono",
+        "javascript",
+        "jder",
+        "js",
+        "openapi",
         "ts",
         "typescript",
-        "js",
-        "javascript"
+        "util",
+        "utils"
     ],
     "homepage": "https://github.com/jderstd/hono",
     "bugs": "https://github.com/jderstd/hono/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/jderstd/hono.git",
-        "directory": "packages/hono-openapi"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jderstd/hono.git",
+        "directory": "packages/hono-openapi"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -34,12 +40,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@jderstd/hono-standard-validator": "workspace:*",
         "@standard-community/standard-json": "~0.3.5",

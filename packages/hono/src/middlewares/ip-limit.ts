@@ -1,15 +1,11 @@
 /**
  * IP limit module
+ *
  * @module middlewares/ip-limit
  */
 
 import type { Context, MiddlewareHandler } from "hono";
-import type {
-    AddressType,
-    ConnInfo,
-    GetConnInfo,
-    NetAddrInfo,
-} from "hono/conninfo";
+import type { GetConnInfo } from "hono/conninfo";
 import type { IPRestrictionRule } from "hono/ip-restriction";
 import type { Format } from "ts-vista";
 
@@ -18,25 +14,42 @@ import { ipRestriction } from "hono/ip-restriction";
 import { createJsonResponse } from "#/response";
 import { getResponseErrorMessage, ResponseErrorCode } from "#/response/error";
 
+export type {
+    AddressType,
+    ConnInfo,
+    GetConnInfo,
+    NetAddrInfo,
+} from "hono/conninfo";
+export type { IPRestrictionRule } from "hono/ip-restriction";
+
 type GetIPAddr = GetConnInfo | ((c: Context) => string);
 
-/** Base options for `ipLimit` middleware. */
+/**
+ * Base options for `ipLimit` middleware.
+ */
 type IpLimitBaseOptions = {
-    /** Allowed IP addresses. */
+    /**
+     * Allowed IP addresses.
+     */
     allowList?: IPRestrictionRule[];
-    /** Denied IP addresses. */
+    /**
+     * Denied IP addresses.
+     */
     denyList?: IPRestrictionRule[];
     /**
-     * Whether show more information.
-     * By default, it's `false`.
+     * Whether show more information. By default, it's `false`.
      */
     verbose?: boolean;
 };
 
-/** Options for `ipLimit` middleware. */
+/**
+ * Options for `ipLimit` middleware.
+ */
 type IpLimitOptions = Format<
     {
-        /** Function to get IP address. */
+        /**
+         * Function to get IP address.
+         */
         getConnInfo: GetIPAddr;
     } & IpLimitBaseOptions
 >;
@@ -77,11 +90,11 @@ type IpLimitOptions = Format<
  * }
  * ```
  *
- * For more information, please refer to
- * [IP Restriction](https://hono.dev/docs/middleware/builtin/ip-restriction).
+ * For more information, please refer to [IP
+ * Restriction](https://hono.dev/docs/middleware/builtin/ip-restriction).
  *
- * For `getConnInfo`, please refer to
- * [ConnInfo helper](https://hono.dev/docs/helpers/conninfo).
+ * For `getConnInfo`, please refer to [ConnInfo
+ * helper](https://hono.dev/docs/helpers/conninfo).
  *
  * ### Example
  *
@@ -99,7 +112,7 @@ type IpLimitOptions = Format<
  *         getConnInfo,
  *         allowList: [],
  *         denyList: [],
- *     })
+ *     }),
  * );
  * ```
  */
@@ -149,12 +162,9 @@ function ipLimit(
                 errors: [
                     {
                         code,
-                        ...(verbose
+                        ...(verbose === true
                             ? {
-                                  path: [
-                                      "request",
-                                      "ip",
-                                  ],
+                                  path: ["request", "ip"],
                                   message: `${getResponseErrorMessage(code)}: ${addr}`,
                               }
                             : {}),
@@ -165,14 +175,5 @@ function ipLimit(
     );
 }
 
-export type {
-    AddressType,
-    ConnInfo,
-    GetConnInfo,
-    GetIPAddr,
-    IPRestrictionRule,
-    IpLimitBaseOptions,
-    IpLimitOptions,
-    NetAddrInfo,
-};
+export type { GetIPAddr, IpLimitBaseOptions, IpLimitOptions };
 export { ipLimit };
