@@ -34,9 +34,6 @@ please refer to the [Hono documentation](./docs/hono/README.md).
 For standard validator,
 please refer to the [Standard Validator documentation](./docs/hono-standard-validator/README.md).
 
-For Zod validator,
-please refer to the [Zod Validator documentation](./docs/hono-zod-validator/README.md).
-
 For OpenAPI,
 please refer to the [OpenAPI documentation](./docs/hono-openapi/README.md).
 
@@ -47,9 +44,6 @@ please refer to the [Hono APIs](./apis/hono/README.md).
 
 For standard validator package APIs,
 please refer to the [Standard Validator APIs](./apis/hono-standard-validator/README.md).
-
-For Zod validator package APIs,
-please refer to the [Zod Validator APIs](./apis/hono-zod-validator/README.md).
 
 For OpenAPI package APIs,
 please refer to the [OpenAPI APIs](./apis/hono-openapi/README.md).

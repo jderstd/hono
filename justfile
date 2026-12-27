@@ -12,17 +12,14 @@ lsl_cfg := "-config ../../../.ls-lint.yaml"
 
 hono := "./packages/hono"
 sv := "./packages/hono-standard-validator"
-zv := "./packages/hono-zod-validator"
 openapi := "./packages/hono-openapi"
 
 test_hono := "./tests/hono"
 test_sv := "./tests/hono-standard-validator"
-test_zv := "./tests/hono-zod-validator"
 test_openapi := "./tests/hono-openapi"
 
 exp_hono := "./examples/hono"
 exp_sv := "./examples/hono-standard-validator"
-exp_zv := "./examples/hono-zod-validator"
 exp_openapi := "./examples/hono-openapi"
 
 # Default action
@@ -37,17 +34,14 @@ i:
 ls-lint:
     cd ./{{hono}}/src && ls-lint {{lsl_cfg}}
     cd ./{{sv}}/src && ls-lint {{lsl_cfg}}
-    cd ./{{zv}}/src && ls-lint {{lsl_cfg}}
     cd ./{{openapi}}/src && ls-lint {{lsl_cfg}}
 
     cd ./{{test_hono}}/src && ls-lint {{lsl_cfg}}
     cd ./{{test_sv}}/src && ls-lint {{lsl_cfg}}
-    cd ./{{test_zv}}/src && ls-lint {{lsl_cfg}}
     cd ./{{test_openapi}}/src && ls-lint {{lsl_cfg}}
 
     cd ./{{exp_hono}}/src && ls-lint {{lsl_cfg}}
     cd ./{{exp_sv}}/src && ls-lint {{lsl_cfg}}
-    cd ./{{exp_zv}}/src && ls-lint {{lsl_cfg}}
     cd ./{{exp_openapi}}/src && ls-lint {{lsl_cfg}}
 
 # Lint code with ls-lint
@@ -69,14 +63,12 @@ fmt:
 build:
     cd ./{{hono}} && {{tsdown}} -c tsdown.config.ts
     cd ./{{sv}} && {{tsdown}} -c tsdown.config.ts
-    cd ./{{zv}} && {{tsdown}} -c tsdown.config.ts
     cd ./{{openapi}} && {{tsdown}} -c tsdown.config.ts
 
 # Run tests
 test:
     cd ./{{test_hono}} && {{vitest}} run
     cd ./{{test_sv}} && {{vitest}} run
-    cd ./{{test_zv}} && {{vitest}} run
     cd ./{{test_openapi}} && {{vitest}} run
 
 # Check code
@@ -86,7 +78,6 @@ check: fmt build ls-lint typos lint test
 api:
     cd ./{{hono}} && {{typedoc}}
     cd ./{{sv}} && {{typedoc}}
-    cd ./{{zv}} && {{typedoc}}
     cd ./{{openapi}} && {{typedoc}}
 
 # Publish hono package with dev tag
@@ -97,16 +88,12 @@ publish-dev-hono:
 publish-dev-sv:
     cd ./{{sv}} && {{publish}} --no-git-checks --tag dev
 
-# Publish Zod validator package with dev tag
-publish-dev-zv:
-    cd ./{{zv}} && {{publish}} --no-git-checks --tag dev
-
 # Publish OpenAPI package with dev tag
 publish-dev-openapi:
     cd ./{{openapi}} && {{publish}} --no-git-checks --tag dev
 
 # Publish all packages with dev tag
-publish-dev: publish-dev-hono publish-dev-sv publish-dev-zv publish-dev-openapi
+publish-dev: publish-dev-hono publish-dev-sv publish-dev-openapi
 
 # Publish hono package as dry-run
 publish-try-hono:
@@ -116,16 +103,12 @@ publish-try-hono:
 publish-try-sv:
     cd ./{{sv}} && {{publish}} --no-git-checks --dry-run
 
-# Publish Zod validator package as dry-run
-publish-try-zv:
-    cd ./{{zv}} && {{publish}} --no-git-checks --dry-run
-
 # Publish OpenAPI package as dry-run
 publish-try-openapi:
     cd ./{{openapi}} && {{publish}} --no-git-checks --dry-run
 
 # Publish all packages as dry-run
-publish-try: publish-try-hono publish-try-sv publish-try-zv publish-try-openapi
+publish-try: publish-try-hono publish-try-sv publish-try-openapi
 
 # Publish hono package
 publish-hono:
@@ -135,16 +118,12 @@ publish-hono:
 publish-sv:
     cd ./{{sv}} && {{publish}}
 
-# Publish Zod validator package
-publish-zv:
-    cd ./{{zv}} && {{publish}}
-
 # Publish OpenAPI package
 publish-openapi:
     cd ./{{openapi}} && {{publish}}
 
 # Publish all packages
-publish: publish-hono publish-sv publish-zv publish-openapi
+publish: publish-hono publish-sv publish-openapi
 
 # Clean builds (Linux)
 clean-linux:

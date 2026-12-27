@@ -1,5 +1,5 @@
 {
-    "name": "example-hono-zod-validator",
+    "name": "example-hono-standard-validator",
     "private": true,
     "type": "module",
     "scripts": {
