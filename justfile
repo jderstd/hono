@@ -5,7 +5,6 @@ oxfmt := "pnpm exec oxfmt"
 oxlint := "pnpm exec oxlint"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
-typedoc := "pnpm exec typedoc"
 publish := "pnpm publish"
 
 lsl_cfg := "-config ../../../.ls-lint.yaml"
@@ -73,12 +72,6 @@ test:
 
 # Check code
 check: fmt build ls-lint typos lint test
-
-# Generate APIs documentation
-api:
-    cd ./{{hono}} && {{typedoc}}
-    cd ./{{sv}} && {{typedoc}}
-    cd ./{{openapi}} && {{typedoc}}
 
 # Publish hono package with dev tag
 publish-dev-hono:

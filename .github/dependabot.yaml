@@ -36,8 +36,6 @@ updates:
           - dependency-name: "oxlint"
           - dependency-name: "tsdown"
           - dependency-name: "tsrs"
-          - dependency-name: "typedoc"
-          - dependency-name: "typedoc-plugin-markdown"
           - dependency-name: "typescript"
           # tests
           - dependency-name: "vitest"

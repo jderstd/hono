@@ -37,17 +37,6 @@ please refer to the [Standard Validator documentation](./docs/hono-standard-vali
 For OpenAPI,
 please refer to the [OpenAPI documentation](./docs/hono-openapi/README.md).
 
-## APIs
-
-For Hono package APIs,
-please refer to the [Hono APIs](./apis/hono/README.md).
-
-For standard validator package APIs,
-please refer to the [Standard Validator APIs](./apis/hono-standard-validator/README.md).
-
-For OpenAPI package APIs,
-please refer to the [OpenAPI APIs](./apis/hono-openapi/README.md).
-
 ## Contributing
 
 For contributing, please refer to the [contributing guide](./CONTRIBUTING.md).

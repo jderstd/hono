@@ -24,7 +24,6 @@ ignore:
     - "**/node_modules"
     - dist
     - "**/dist"
-    - apis
     - "*.tsbuildinfo"
     - "**/*.tsbuildinfo"
     - "**/*.log"
