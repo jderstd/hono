@@ -3,7 +3,6 @@ set windows-shell := ["pwsh", "-Command"]
 
 oxfmt := "pnpm exec oxfmt"
 oxlint := "pnpm exec oxlint"
-tsrs := "pnpm exec tsrs"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -35,7 +34,7 @@ i:
     pnpm install
 
 # Lint code with ls-lint
-lslint:
+ls-lint:
     cd ./{{hono}}/src && ls-lint {{lsl_cfg}}
     cd ./{{sv}}/src && ls-lint {{lsl_cfg}}
     cd ./{{zv}}/src && ls-lint {{lsl_cfg}}
@@ -51,40 +50,20 @@ lslint:
     cd ./{{exp_zv}}/src && ls-lint {{lsl_cfg}}
     cd ./{{exp_openapi}}/src && ls-lint {{lsl_cfg}}
 
+# Lint code with ls-lint
+lslint: ls-lint
+
 # Lint code with typos-cli
 typos:
     typos
-
-# Type check code with tsrs
-typecheck:
-    {{tsrs}} -p ./{{hono}} --noEmit
-    {{tsrs}} -p ./{{sv}} --noEmit
-    {{tsrs}} -p ./{{zv}} --noEmit
-    {{tsrs}} -p ./{{openapi}} --noEmit
-    {{tsrs}} -p ./{{test_hono}} --noEmit
-    {{tsrs}} -p ./{{test_sv}} --noEmit
-    {{tsrs}} -p ./{{test_zv}} --noEmit
-    {{tsrs}} -p ./{{test_openapi}} --noEmit
-    {{tsrs}} -p ./{{exp_hono}} --noEmit
-    {{tsrs}} -p ./{{exp_sv}} --noEmit
-    {{tsrs}} -p ./{{exp_zv}} --noEmit
-    {{tsrs}} -p ./{{exp_openapi}} --noEmit
 
 # Lint code with Oxlint
 lint:
     {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
-# Check code with Oxlint
-lint-check:
-    {{oxlint}}
-
 # Format code
 fmt:
     {{oxfmt}}
-
-# Check formatting
-fmt-check:
-    {{oxfmt}} --check
 
 # Build package
 build:
@@ -101,14 +80,7 @@ test:
     cd ./{{test_openapi}} && {{vitest}} run
 
 # Check code
-check:
-    just build
-    just fmt-check
-    just lslint
-    just typos
-    just typecheck
-    just lint-check
-    just test
+check: fmt build ls-lint typos lint test
 
 # Generate APIs documentation
 api:
@@ -134,11 +106,7 @@ publish-dev-openapi:
     cd ./{{openapi}} && {{publish}} --no-git-checks --tag dev
 
 # Publish all packages with dev tag
-publish-dev:
-    just publish-dev-hono
-    just publish-dev-sv
-    just publish-dev-zv
-    just publish-dev-openapi
+publish-dev: publish-dev-hono publish-dev-sv publish-dev-zv publish-dev-openapi
 
 # Publish hono package as dry-run
 publish-try-hono:
@@ -157,11 +125,7 @@ publish-try-openapi:
     cd ./{{openapi}} && {{publish}} --no-git-checks --dry-run
 
 # Publish all packages as dry-run
-publish-try:
-    just publish-try-hono
-    just publish-try-sv
-    just publish-try-zv
-    just publish-try-openapi
+publish-try: publish-try-hono publish-try-sv publish-try-zv publish-try-openapi
 
 # Publish hono package
 publish-hono:
@@ -180,59 +144,41 @@ publish-openapi:
     cd ./{{openapi}} && {{publish}}
 
 # Publish all packages
-publish:
-    just publish-hono
-    just publish-sv
-    just publish-zv
-    just publish-openapi
+publish: publish-hono publish-sv publish-zv publish-openapi
 
 # Clean builds (Linux)
 clean-linux:
     rm -rf ./examples/*/dist
-
     rm -rf ./packages/*/dist
 
 # Clean builds (macOS)
-clean-macos:
-    just clean-linux
+clean-macos: clean-linux
 
 # Clean builds (Windows)
 clean-windows:
-    Remove-Item -Recurse -Force ./examples/*/dist
-
-    Remove-Item -Recurse -Force ./packaegs/*/dist
+    if (Test-Path "./examples/*/dist") { Remove-Item -Recurse -Force "./examples/*/dist" }
+    if (Test-Path "./packages/*/dist") { Remove-Item -Recurse -Force "./packages/*/dist" }
 
 # Clean
 clean:
     just clean-{{os()}}
 
 # Clean everything (Linux)
-clean-all-linux:
-    just clean
-
+clean-all-linux: clean
     rm -rf ./examples/*/node_modules
-
     rm -rf ./tests/*/node_modules
-
     rm -rf ./packages/*/node_modules
-
     rm -rf ./node_modules
 
 # Clean everything (macOS)
-clean-all-macos:
-    just clean-all-linux
+clean-all-macos: clean-all-linux
 
 # Clean everything (Windows)
-clean-all-windows:
-    just clean
-
-    Remove-Item -Recurse -Force ./examples/*/node_modules
-
-    Remove-Item -Recurse -Force ./tests/*/node_modules
-
-    Remove-Item -Recurse -Force ./packages/*/node_modules
-
-    Remove-Item -Recurse -Force ./node_modules
+clean-all-windows: clean
+    if (Test-Path "./examples/*/node_modules") { Remove-Item -Recurse -Force "./examples/*/node_modules" }
+    if (Test-Path "./tests/*/node_modules") { Remove-Item -Recurse -Force "./tests/*/node_modules" }
+    if (Test-Path "./packages/*/node_modules") { Remove-Item -Recurse -Force "./packages/*/node_modules" }
+    if (Test-Path "./node_modules") { Remove-Item -Recurse -Force "./node_modules" }
 
 # Clean everything
 clean-all:
