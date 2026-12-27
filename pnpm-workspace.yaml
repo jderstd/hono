@@ -33,7 +33,7 @@ minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
     - "@apst/*"
-    - "@jderstd/core"
+    - "@jderstd/*"
     - "@tsrs/*"
     - "ts-vista"
     - "tsrs"
