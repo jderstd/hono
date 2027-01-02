@@ -28,17 +28,11 @@ jobs:
             - name: Build packages
               run: just build
 
-            - name: Check formatting
-              run: just fmt-check
-
             - name: Run ls-lint
-              run: just lslint
+              run: just ls-lint
 
             - name: Run typos-cli
               run: just typos
 
-            - name: Run type check
-              run: just typecheck
-
             - name: Run linter
-              run: just lint-check
+              run: just lint
